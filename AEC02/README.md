@@ -96,7 +96,7 @@ $$
 ~~~bat
 git clone https://github.com/Enaium/webrtc-aec3 vendor
 git -C vendor checkout 4252234fc2101396d30820ada8c9fc28050cc697
-git -C vendor apply ../msvc.patch
+git -C vendor apply --ignore-space-change ../msvc.patch
 copy runner.cc vendor
 cmake -G Ninja -S vendor -B vendor/build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON
 cmake --build vendor/build -j 6
