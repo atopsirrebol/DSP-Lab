@@ -1,0 +1,7 @@
+vendor/
+sim/
+real/
+*.bin
+*.wav
+*.exe
+__pycache__/

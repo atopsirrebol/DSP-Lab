@@ -1,0 +1,98 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index fdcd16f..2c64a37 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
+ 
+ project(${PROJECT} VERSION 0.1.0)
+ 
+-add_compile_options(-Wall -fPIC -Wno-deprecated -m64 -fexceptions)
++add_compile_options(/EHsc /utf-8 /DNOMINMAX /D_USE_MATH_DEFINES /D_CRT_SECURE_NO_WARNINGS)
+ 
+ if(APPLE)
+     add_definitions(-DWEBRTC_MAC -DWEBRTC_POSIX)
+@@ -35,7 +35,7 @@ if(NOT (CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64|ARM64"))
+     list(FILTER AEC3_SRC EXCLUDE REGEX ".*_neon\\.cc$")
+ endif()
+ 
+-add_library(${PROJECT} SHARED ${AEC3_SRC})
++add_library(${PROJECT} STATIC ${AEC3_SRC})
+ 
+ target_include_directories(${PROJECT} PUBLIC
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/
+@@ -62,7 +62,7 @@ option(BUILD_TESTS "Build the AEC3 test executable" OFF)
+ 
+ if(BUILD_TESTS)
+     add_executable(aec3_test
+-        ${CMAKE_CURRENT_SOURCE_DIR}/tests/aec3_test.cc
++        ${CMAKE_CURRENT_SOURCE_DIR}/runner.cc
+     )
+ 
+     target_link_libraries(aec3_test PRIVATE ${PROJECT})
+@@ -77,4 +77,6 @@ if(BUILD_TESTS)
+         ${CMAKE_CURRENT_SOURCE_DIR}/src/absl
+         ${CMAKE_CURRENT_SOURCE_DIR}/src/common_audio
+     )
+-endif()
+\ No newline at end of file
++endif()
++
++target_link_libraries(aec3_test PRIVATE winmm)
+diff --git a/src/audio_processing/aec3/matched_filter_avx2.cc b/src/audio_processing/aec3/matched_filter_avx2.cc
+index 4084be0..dadb109 100644
+--- a/src/audio_processing/aec3/matched_filter_avx2.cc
++++ b/src/audio_processing/aec3/matched_filter_avx2.cc
+@@ -82,14 +82,14 @@ void MatchedFilterCore_AccumulatedError_AVX2(size_t x_start_index,
+       s_inst_256_8 = _mm256_mul_ps(h_k_8, x_k_8);
+       s_inst_hadd_256 = _mm256_hadd_ps(s_inst_256, s_inst_256_8);
+       s_inst_hadd_256 = _mm256_hadd_ps(s_inst_hadd_256, s_inst_hadd_256);
+-      s_acum += s_inst_hadd_256[0];
+-      e_128[0] = s_acum - y[i];
+-      s_acum += s_inst_hadd_256[4];
+-      e_128[1] = s_acum - y[i];
+-      s_acum += s_inst_hadd_256[1];
+-      e_128[2] = s_acum - y[i];
+-      s_acum += s_inst_hadd_256[5];
+-      e_128[3] = s_acum - y[i];
++      s_acum += s_inst_hadd_256.m256_f32[0];
++      e_128.m128_f32[0] = s_acum - y[i];
++      s_acum += s_inst_hadd_256.m256_f32[4];
++      e_128.m128_f32[1] = s_acum - y[i];
++      s_acum += s_inst_hadd_256.m256_f32[1];
++      e_128.m128_f32[2] = s_acum - y[i];
++      s_acum += s_inst_hadd_256.m256_f32[5];
++      e_128.m128_f32[3] = s_acum - y[i];
+ 
+       __m128 acum_error = _mm_loadu_ps(a_p);
+       acum_error = _mm_fmadd_ps(e_128, e_128, acum_error);
+@@ -210,8 +210,8 @@ void MatchedFilterCore_AVX2(size_t x_start_index,
+     x2_sum_256 = _mm256_add_ps(x2_sum_256, x2_sum_256_8);
+     s_256 = _mm256_add_ps(s_256, s_256_8);
+     __m128 sum = hsum_ab(x2_sum_256, s_256);
+-    x2_sum += sum[0];
+-    s += sum[1];
++    x2_sum += sum.m128_f32[0];
++    s += sum.m128_f32[1];
+ 
+     // Compute the matched filter error.
+     float e = y[i] - s;
+diff --git a/src/audio_processing/audio_buffer.cc b/src/audio_processing/audio_buffer.cc
+index c50db7f..5660338 100644
+--- a/src/audio_processing/audio_buffer.cc
++++ b/src/audio_processing/audio_buffer.cc
+@@ -1,3 +1,5 @@
++#include <array>
++#include <winsock2.h>
+ /*
+  *  Copyright (c) 2012 The WebRTC project authors. All Rights Reserved.
+  *
+diff --git a/src/base/rtc_base/logging.cc b/src/base/rtc_base/logging.cc
+index ff7369d..b7f30a6 100644
+--- a/src/base/rtc_base/logging.cc
++++ b/src/base/rtc_base/logging.cc
+@@ -1,3 +1,5 @@
++#include <array>
++#include <winsock2.h>
+ /*
+  *  Copyright 2004 The WebRTC Project Authors. All rights reserved.
+  *
