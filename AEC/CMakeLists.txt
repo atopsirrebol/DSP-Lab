@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.12)
+project(aec_lab LANGUAGES CXX)
+add_executable(aec aec.cpp)
+target_compile_features(aec PRIVATE cxx_std_14)
+enable_testing()
+add_test(NAME benchmark COMMAND aec)
