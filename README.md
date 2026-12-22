@@ -1,5 +1,11 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [AEC 手记 03 · 关掉 WebRTC AEC3 的后处理，22 dB 还剩多少？](AEC03/README.md)
+
+读源码，给十个配置跑同一段录音。再换一条路径，检查强抑制有没有吞掉轻声。
+
+[![AEC3 与自写 MDF 的分段衰减](AEC03/split.svg)](AEC03/README.md)
+
 ## [AEC 手记 02 · 回声还没变响，滤波器就已经跑偏了](AEC02/README.md)
 
 用同一对录音对照 WebRTC AEC3。把时间轴拉近到 25.6 秒，看看输出为什么会越界。
