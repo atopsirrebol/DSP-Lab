@@ -1,5 +1,11 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [AEC 手记 01 · 一次 8 ms 的漏判，怎么毁掉了三秒双讲？](AEC/README.md)
+
+从 NLMS 推到 FDAF 和 MDF，跟着 C++ 复现双讲检测与残余抑制。无需声卡，另附双路 WAV 离线回放。
+
+[![五组开发实验与五组复测的双讲信噪比](AEC/paired.svg)](AEC/README.md)
+
 **9 组可试听实验 · 4 麦测向 · MATLAB 复现笔记**  
 [打开试听页源码](index.html) · [学习笔记](NOTES.md) · [MATLAB 复现记录](MATLAB.md)
 
