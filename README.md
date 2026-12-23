@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 07 · 压住残余回声，如何保住人声？](NeuralAEC07/README.md)
+
+给 NKF 接上神经残余抑制器，80 段远端平均多压了 19.30 dB，近端却损失了 2.87 dB。打开语音保护听听变化，再回到真实录音，追踪那 288 个越界样点。
+
+[![NKF、神经残余抑制、完整级联与 AEC3](NeuralAEC07/cover.svg)](NeuralAEC07/README.md)
+
+[下载交互试听与路径曲线](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC07/index.html) · [流式运行](NeuralAEC07/run.py) · [消融数据](NeuralAEC07/summary.csv) · [越界检查](NeuralAEC07/safety.csv)
+
 ## [Neural AEC 手记 06 · 同一帧回声，先更新还是先输出？](NeuralAEC06/README.md)
 
 同一套官方 NKF 权重，只改输出顺序，双讲 SNR 就差了 2.56 dB。把官方模型、从零训练、微调和 WebRTC AEC3 放在同一句话上听，再看路径突变后的第一个 250 ms。

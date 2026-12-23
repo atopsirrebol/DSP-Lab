@@ -15,10 +15,13 @@ class Stream:
         self.h=np.zeros_like(self.u);self.delta=self.h.copy()
         self.acc=np.zeros(1024,'f');self.den=self.acc.copy()
         self.frame=0;self.done=False
+    def filter_frame(self,x,d,e):
+        return e
     def _consume(self):
         out=[]
         while self.buf.shape[1]>=1024:
             x,d=np.fft.rfft(self.buf[:,:1024]*self.win).astype('F')
+            mic=d
             self.u[:,:3]=self.u[:,1:].copy();self.u[:,3]=x
             if np.abs(self.u).mean()>=1e-5:
                 err=d-(self.u*self.h).sum(1)
@@ -26,6 +29,7 @@ class Stream:
                 a,b,self.state=self.session.run(None,dict(re=z.real.copy(),im=z.imag.copy(),state=self.state))
                 old=self.h;self.h=old+(a+1j*b)*err[:,None];self.delta=self.h-old
                 d=d-(self.u*self.h).sum(1)
+            d=self.filter_frame(x,mic,d)
             self.acc+=np.fft.irfft(d)*self.win
             self.den+=self.win**2
             if self.frame>=2:out.append(self.acc[:256]/self.den[:256]/self.scale)
