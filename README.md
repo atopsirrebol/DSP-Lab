@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 06 · 同一帧回声，先更新还是先输出？](NeuralAEC06/README.md)
+
+同一套官方 NKF 权重，只改输出顺序，双讲 SNR 就差了 2.56 dB。把官方模型、从零训练、微调和 WebRTC AEC3 放在同一句话上听，再看路径突变后的第一个 250 ms。
+
+[![80 段双讲 SNR 与远端衰减](NeuralAEC06/cover.svg)](NeuralAEC06/README.md)
+
+[下载离线交互试听](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC06/index.html) · [训练](NeuralAEC06/train.py) · [流式 ONNX](NeuralAEC06/export.py) · [消融结果](NeuralAEC06/summary.csv)
+
 ## [Neural AEC 手记 05 · 回声路径变了，滤波器该信多少新数据？](NeuralAEC05/README.md)
 
 给卡尔曼增益加上 49 个可训练参数，双讲测试赢了固定半增益 68 次，却只赢普通 KF 35 次。把音箱移动和播放失真分开，看看切换后的第一个 250 ms。
