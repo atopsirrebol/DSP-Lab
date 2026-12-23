@@ -1,0 +1,17 @@
+group,task,rule,precision,recall,f1
+test,near,energy,0.827,0.8986,0.8613
+test,near,msc,0.9209,0.8263,0.8711
+test,near,mlp,0.9709,0.9397,0.955
+test,near,hold,0.9112,0.9589,0.9344
+test,change,energy,0.2755,0.8818,0.4198
+test,change,msc,0.937,0.5225,0.6708
+test,change,mlp,0.7595,0.8174,0.7874
+test,change,hold,0.662,0.8818,0.7563
+dense,near,energy,0.8774,0.8691,0.8732
+dense,near,msc,0.9684,0.8163,0.8859
+dense,near,mlp,0.9649,0.9226,0.9433
+dense,near,hold,0.9,0.9574,0.9278
+dense,change,energy,0.2645,0.8467,0.4031
+dense,change,msc,1.0,0.4775,0.6464
+dense,change,mlp,0.8398,0.8291,0.8344
+dense,change,hold,0.7401,0.9121,0.8171

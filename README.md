@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [AEC 手记 07 · 双讲和路径变化，可以同时发生](AEC07/README.md)
+
+第一次给 MDF 加上神经网络。用 7058 个参数预测两个状态和 16 个频带的增益，再看看模型为什么会压掉近端语音。
+
+[![双讲和路径变化的独立检测轨迹](AEC07/state.svg)](AEC07/README.md)
+
+[下载交互回放](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/AEC07/index.html) · [PyTorch 训练](AEC07/train.py) · [C++ 推理](AEC07/hybrid.cpp)
+
 ## [AEC 手记 06 · 追上两只时钟](AEC06/README.md)
 
 固定增加 80 ms，估计器却在 14.336 秒跳回了零。沿着 WebRTC AEC3 的调用链找原因，再用 C++ 实现时延重锁和分数采样补偿。
