@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [AEC 手记 06 · 追上两只时钟](AEC06/README.md)
+
+固定增加 80 ms，估计器却在 14.336 秒跳回了零。沿着 WebRTC AEC3 的调用链找原因，再用 C++ 实现时延重锁和分数采样补偿。
+
+[![固定延迟下的一次误锁与修正](AEC06/delay.svg)](AEC06/README.md)
+
+[下载交互回放 · 15 个场景](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/AEC06/index.html) · [读手记](AEC06/README.md) · [复现实验](AEC06/REPRO.md)
+
 ## [AEC 手记 05 · 两个人都在说话，回声路径突然变了怎么办？](AEC05/README.md)
 
 8.30 秒，主峰从第 55 点移到第 110 点。拖动时间轴，观察滤波器如何追上新路径，再听听切换前后的变化。
