@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [AEC 手记 05 · 两个人都在说话，回声路径突然变了怎么办？](AEC05/README.md)
+
+8.30 秒，主峰从第 55 点移到第 110 点。拖动时间轴，观察滤波器如何追上新路径，再听听切换前后的变化。
+
+[![路径突变后的恢复曲线](AEC05/recovery.svg)](AEC05/README.md)
+
+[下载交互回放 · 单文件 HTML](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/AEC05/index.html) · [读实验记录](AEC05/README.md)
+
 ## [AEC 手记 04 · 播放停了，为什么还要继续消回声？](AEC04/README.md)
 
 把 WebRTC AEC3 的混响尾部和增益限制分别关掉，再一起关掉。跟着 C++ 实现分频 ERLE 跟踪，看看弱近端如何被误压，又如何恢复。
