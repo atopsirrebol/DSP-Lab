@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 320">
+<rect width="980" height="320" rx="20" fill="#071622"/>
+<g font-family="system-ui,sans-serif" fill="#e7f3ff">
+<text x="44" y="46" fill="#50e3bf" font-size="17" letter-spacing="3">NEURAL AEC  /  11     •     16 kHz     /     256 samples</text>
+<text x="44" y="96" font-size="32" font-weight="bold">同一段录音，每块计算花了多久？</text>
+<g font-size="18">
+<text x="44" y="148">Python</text><text x="44" y="192">C++17</text><text x="44" y="236">C++17 AVX2</text>
+<g stroke-width="20"><path stroke="#6daaff" d="M190 142h505"/><path stroke="#88b3c3" d="M190 186h209"/><path stroke="#50e3bf" d="M190 230h175"/></g>
+<text x="712" y="149">733.25 μs</text><text x="416" y="193">303.40 μs</text><text x="382" y="237">254.30 μs</text>
+<text x="44" y="288" fill="#abc4d7">中位数 · Core Ultra 9 185H</text><text x="460" y="288" fill="#ffb467">AVX2 最慢一块 42.16 ms，超过 16 ms 预算</text>
+</g></g></svg>

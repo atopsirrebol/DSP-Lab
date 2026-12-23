@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 11 · 计算只要 0.25 ms，为什么还要等 48 ms？](NeuralAEC11/README.md)
+
+把上回的路径跟踪和神经残余抑制搬进 C++17。用同一段录音逐块核对 Python 输出，再到浏览器里拖动时间轴，看 3 秒处的路径突变怎样触发快路。
+
+[![每块计算中位数和最长一次超时](NeuralAEC11/cover.svg)](NeuralAEC11/README.md)
+
+[下载交互页](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC11/index.html) · [C++ 引擎](NeuralAEC11/engine.hpp) · [实时监视器](NeuralAEC11/monitor.py) · [四组实测](NeuralAEC11/results.csv)
+
 ## [Neural AEC 手记 10 · 回声路径变了，前 250 ms 发生了什么？](NeuralAEC10/README.md)
 
 同样是麦克风突然变响，该冻结学习，还是追上新路径？线性突变组首窗衰减从 2.90 提高到 26.43 dB。把时间轴拉到 50 ms 一格，听听路径切换瞬间还剩多少回声。
