@@ -1,5 +1,11 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 05 · 回声路径变了，滤波器该信多少新数据？](NeuralAEC05/README.md)
+
+给卡尔曼增益加上 49 个可训练参数，双讲测试赢了固定半增益 68 次，却只赢普通 KF 35 次。把音箱移动和播放失真分开，看看切换后的第一个 250 ms。
+
+[下载交互曲线](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC05/index.html) · [滤波与训练](NeuralAEC05/gain.py) · [80 段对照](NeuralAEC05/scores.csv) · [48 次路径实验](NeuralAEC05/steps.csv)
+
 ## [Neural AEC 手记 04 · 让网络改相位，回声就更少吗？](NeuralAEC04/README.md)
 
 给同一组权重关掉相位旋转，80 段里有 71 段双讲 SNR 提高。平均只差 0.042 dB。点开频谱听一听，再看看为什么旧版 Full 仍然领先。
