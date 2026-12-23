@@ -15,11 +15,13 @@ class Calibrated:
         self.buf=np.empty((3,0),'f');self.frame=0
         self.acc=np.zeros(1024,'f');self.den=self.acc.copy()
         self.done=False;self.hold=0
+    def feature(self,x,d,e):
+        return features(bands(x,d,e))
     def consume(self):
         ys=[]
         while self.buf.shape[1]>=1024:
             x,d,e=np.fft.rfft(self.buf[:,:1024]*self.win).astype('F')
-            v,self.r=self.net.run(None,dict(frame=features(bands(x,d,e))[None,None],state=self.r))
+            v,self.r=self.net.run(None,dict(frame=self.feature(x,d,e)[None,None],state=self.r))
             u=v[0,0];g=u[:32]+.75*u[-1]**2*(1-u[:32])
             if self.preserve:
                 if np.vdot(e,e).real>.0025*np.vdot(d,d).real+.01:self.hold=6
@@ -34,9 +36,13 @@ class Calibrated:
         return np.concatenate(ys) if ys else np.empty(0,'f')
     def push(self,block):
         assert not self.done and block.shape==(2,256) and np.isfinite(block).all()
+        return self.spectral(block,self.residual(block))
+    def residual(self,block):
         x,d=block
         z=np.r_[self.mem,x];self.mem=z[256:]
-        e=d-np.convolve(z,self.h,mode='valid')
+        return d-np.convolve(z,self.h,mode='valid')
+    def spectral(self,block,e):
+        x,d=block
         self.buf=np.column_stack([self.buf,np.stack([x,d,e]).astype('f')])
         if self.frame==0:
             if self.buf.shape[1]<768:return np.empty(0,'f')

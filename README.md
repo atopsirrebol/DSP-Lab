@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 09 · 什么时候该换掉前景滤波器？](NeuralAEC09/README.md)
+
+从零开始跟踪 256 ms 的回声路径。打开逐块日志，看 95 次前景替换与 16 次背景回滚，再听听为什么一换房间，原本保护人声的冻结规则反而会拖慢恢复。
+
+[![80 段双讲与远端指标](NeuralAEC09/cover.svg)](NeuralAEC09/README.md)
+
+[下载交互日志和试听](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC09/index.html) · [双滤波器](NeuralAEC09/shadow.py) · [流式入口](NeuralAEC09/live.py) · [消融汇总](NeuralAEC09/summary.csv)
+
 ## [Neural AEC 手记 08 · 真实录音里差的 22.50 dB，究竟在哪？](NeuralAEC08/README.md)
 
 普通相关峰在跳，GCC-PHAT 却连续 33 个窗口停在同一点。把路径长度、输入电平和重置策略分开测，再用已知近端语音检查高衰减的代价。
