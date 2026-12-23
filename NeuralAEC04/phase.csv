@@ -1,0 +1,3 @@
+model,n,mean_delta,low,high,wins
+complex,80,-0.04151,-0.04924,-0.03406,9
+tied,80,-0.01808,-0.02226,-0.01316,6

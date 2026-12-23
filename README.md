@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 04 · 让网络改相位，回声就更少吗？](NeuralAEC04/README.md)
+
+给同一组权重关掉相位旋转，80 段里有 71 段双讲 SNR 提高。平均只差 0.042 dB。点开频谱听一听，再看看为什么旧版 Full 仍然领先。
+
+[![复数掩码、实数掩码与 AEC3 对照](NeuralAEC04/cover.svg)](NeuralAEC04/README.md)
+
+[下载交互频谱和试听页 · 18 MB](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC04/index.html) · [训练](NeuralAEC04/train.py) · [逐帧 ONNX](NeuralAEC04/stream.py) · [相位消融](NeuralAEC04/phase.csv)
+
 ## [Neural AEC 手记 03 · 给回声消除网络加上记忆，谁从中受益？](NeuralAEC03/README.md)
 
 同样约 7000 个参数，GRU 在 80 段里比重训 MLP 多压了 4.95 dB 远端能量，双讲 SNR 只提高 0.09 dB。把记忆逐帧清零，听听哪段人声反而回来了。
