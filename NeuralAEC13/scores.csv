@@ -1,0 +1,13 @@
+scene,method,attenuation_db,near_change_dbfs,mix_snr_db,peak
+linear,joint_mic0,22.46,-160.0,7.71,0.3799
+linear,aec3_mic0,36.31,-159.03,4.37,0.37793
+linear,joint_DAS,24.32,-160.0,15.43,0.37855
+linear,joint_DAS_RES,51.06,-79.86,14.29,0.37744
+linear,aec3_DAS,39.32,-159.85,6.11,0.37595
+tanh,joint_mic0,14.25,-160.0,7.06,0.37917
+tanh,aec3_mic0,26.73,-159.03,4.66,0.37793
+tanh,joint_DAS,14.9,-160.0,12.99,0.37829
+tanh,joint_DAS_RES,35.51,-78.76,14.0,0.37707
+tanh,aec3_DAS,29.22,-159.85,6.67,0.37595
+archive,aec12_one,56.13,-77.34,,0.72879
+archive,aec3,48.35,-92.97,,0.68078

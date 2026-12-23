@@ -1,0 +1,5 @@
+scene,stage,eligible,reported,mae_deg,p90_deg
+linear,pre,353,353,25.1,103.6
+linear,angle,353,353,0.76,2.0
+tanh,pre,353,353,28.4,106.0
+tanh,angle,353,353,0.94,2.0

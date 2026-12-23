@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 13 · 四支麦克风会跟着音箱转头吗？](NeuralAEC13/README.md)
+
+在 −60° 放一只模拟音箱，让说话人在第 23 秒换位置。四麦联合消回声、六对麦克风测向、延时求和和神经残余抑制逐级打开，看看哪一步让方向跟上了人，又是哪一步损失了双讲语音。
+
+[![四麦模拟双讲的方位轨迹](NeuralAEC13/cover.svg)](NeuralAEC13/README.md)
+
+[下载交互页](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC13/index.html) · [阵列算法](NeuralAEC13/array13.py) · [RK3588 采集入口](NeuralAEC13/live.py) · [仿真与单麦实录结果](NeuralAEC13/scores.csv)
+
 ## [Neural AEC 手记 12 · 等几块，再发声？](NeuralAEC12/README.md)
 
 把前瞻从 48 ms 缩到 16 ms，再试一次零前瞻。用同一段录音看回声和近端变化，再把线程唤醒和每块计算分开计时。为什么计算只超时 10 次，结果却迟到了 162 次？
