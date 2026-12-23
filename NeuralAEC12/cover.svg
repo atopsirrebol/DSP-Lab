@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 350" font-family="system-ui,sans-serif">
+<rect width="980" height="350" rx="20" fill="#071622"/>
+<g fill="#eaf6fc" font-size="19">
+<text x="44" y="45" fill="#50e3bf" font-size="16" letter-spacing="3">DSP LAB　 /　 NEURAL AEC　 12</text>
+<text x="44" y="97" font-size="32" font-weight="bold">第一块声音，什么时候能交出去？</text>
+<text x="800" y="96" fill="#acc4d7" font-size="16">远端段衰减</text>
+<text x="44" y="157">四窗合成</text><text x="44" y="215">双窗合成</text><text x="44" y="273">零前瞻</text>
+<g stroke-width="31" stroke="#6daaff"><path d="M184 150h109M184 208h109M184 266h109"/></g>
+<g stroke-width="31" stroke="#50e3bf"><path d="M299 150h109M414 150h109M529 150h109M299 208h109"/></g>
+<text x="660" y="157">64 ms</text><text x="430" y="215">32 ms</text><text x="315" y="273">16 ms</text>
+<text x="800" y="157">55.71 dB</text><text x="800" y="215" fill="#50e3bf">56.13 dB</text><text x="800" y="273">52.42 dB</text>
+<text x="44" y="322" fill="#acc4d7" font-size="16">蓝色为采集，绿色为额外前瞻。每格 256 点，未计入计算、设备和排队开销。</text></g></svg>

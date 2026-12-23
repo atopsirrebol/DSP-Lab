@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 12 · 等几块，再发声？](NeuralAEC12/README.md)
+
+把前瞻从 48 ms 缩到 16 ms，再试一次零前瞻。用同一段录音看回声和近端变化，再把线程唤醒和每块计算分开计时。为什么计算只超时 10 次，结果却迟到了 162 次？
+
+[![三种前瞻下的首块等待与远端回声衰减](NeuralAEC12/cover.svg)](NeuralAEC12/README.md)
+
+[下载交互页](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC12/index.html) · [低延迟引擎](NeuralAEC12/engine.hpp) · [ALSA / WASAPI](NeuralAEC12/duplex.cpp) · [长尾实测](NeuralAEC12/stability.csv)
+
 ## [Neural AEC 手记 11 · 计算只要 0.25 ms，为什么还要等 48 ms？](NeuralAEC11/README.md)
 
 把上回的路径跟踪和神经残余抑制搬进 C++17。用同一段录音逐块核对 Python 输出，再到浏览器里拖动时间轴，看 3 秒处的路径突变怎样触发快路。
