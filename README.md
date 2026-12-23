@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 10 · 回声路径变了，前 250 ms 发生了什么？](NeuralAEC10/README.md)
+
+同样是麦克风突然变响，该冻结学习，还是追上新路径？线性突变组首窗衰减从 2.90 提高到 26.43 dB。把时间轴拉到 50 ms 一格，听听路径切换瞬间还剩多少回声。
+
+[![路径切换后首 250 ms 的线性与强失真对照](NeuralAEC10/cover.svg)](NeuralAEC10/README.md)
+
+[下载交互曲线与试听](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC10/index.html) · [快速跟踪器](NeuralAEC10/tracker.py) · [首窗结果](NeuralAEC10/windows.csv) · [处理 WAV](NeuralAEC10/run.py)
+
 ## [Neural AEC 手记 09 · 什么时候该换掉前景滤波器？](NeuralAEC09/README.md)
 
 从零开始跟踪 256 ms 的回声路径。打开逐块日志，看 95 次前景替换与 16 次背景回滚，再听听为什么一换房间，原本保护人声的冻结规则反而会拖慢恢复。
