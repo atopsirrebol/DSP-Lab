@@ -1,5 +1,11 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 02 · 怎样录下一次可以重放的回声实验？](NeuralAEC02/README.md)
+
+让电脑和手机对齐时钟，再把同一段历史录音送进 MDF、Neural AEC 和 WebRTC AEC3。记录 Flex 六通道接法，分开检查回声衰减与近端改动。
+
+[下载交互图](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC02/index.html) · [阵列检查](NeuralAEC02/probe.py) · [双扫频同步](NeuralAEC02/record.py) · [对比实验](NeuralAEC02/bench.py)
+
 ## [Neural AEC 手记 01 · 换成真人语音，网络还会把人声压掉吗？](NeuralAEC01/README.md)
 
 固定 7058 个参数，改变训练数据。常规双讲 SNR 从 3.70 提升到 7.32 dB，旧弱信号样例却跌到 0.30 dB。把旧样本混回去，能救回来多少？
