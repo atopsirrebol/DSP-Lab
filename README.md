@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 03 · 给回声消除网络加上记忆，谁从中受益？](NeuralAEC03/README.md)
+
+同样约 7000 个参数，GRU 在 80 段里比重训 MLP 多压了 4.95 dB 远端能量，双讲 SNR 只提高 0.09 dB。把记忆逐帧清零，听听哪段人声反而回来了。
+
+[![MLP、GRU 与 LSTM 的双讲和远端指标](NeuralAEC03/cover.svg)](NeuralAEC03/README.md)
+
+[下载交互频谱和试听页 · 15 MB](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC03/index.html) · [训练](NeuralAEC03/train.py) · [逐帧 C++](NeuralAEC03/stream.hpp) · [配对混响实验](NeuralAEC03/tail.csv)
+
 ## [Neural AEC 手记 02 · 怎样录下一次可以重放的回声实验？](NeuralAEC02/README.md)
 
 让电脑和手机对齐时钟，再把同一段历史录音送进 MDF、Neural AEC 和 WebRTC AEC3。记录 Flex 六通道接法，分开检查回声衰减与近端改动。

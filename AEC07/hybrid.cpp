@@ -24,11 +24,15 @@ struct Layer {
         return y;
     }
 };
+#ifdef TEMPORAL_AEC
+#include "../NeuralAEC03/stream.hpp"
+#else
 struct Net {
     Layer a{I,48},b{48,32},c{32,K+2};
     void load(string path){ifstream f(path);a.read(f);b.read(f);c.read(f);}
     V infer(const Row& r)const{return c.apply(b.apply(a.apply(V(r.begin(),r.end()))),true);}
 };
+#endif
 struct Spectrum {
     V old=V(B);Spec v=Spec(N);
     void push(const V& x,const V& win){
@@ -74,7 +78,11 @@ struct Gate {
         return hold>0;
     }
 };
+#ifdef TEMPORAL_AEC
+int temporal_pipeline(int argc,char**argv){
+#else
 int main(int argc,char**argv){
+#endif
     if(argc<2||argc>3)return 1;
     string dir=argv[1];bool train=argc==2;
     Net net;if(!train)net.load(argv[2]);
