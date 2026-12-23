@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 08 · 真实录音里差的 22.50 dB，究竟在哪？](NeuralAEC08/README.md)
+
+普通相关峰在跳，GCC-PHAT 却连续 33 个窗口停在同一点。把路径长度、输入电平和重置策略分开测，再用已知近端语音检查高衰减的代价。
+
+[![同一录音留出段，免校准与固定路径结果分开比较](NeuralAEC08/cover.svg)](NeuralAEC08/README.md)
+
+[下载交互诊断页](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC08/index.html) · [路径辨识](NeuralAEC08/identify.py) · [训练](NeuralAEC08/adapt.py) · [处理 WAV](NeuralAEC08/run.py)
+
 ## [Neural AEC 手记 07 · 压住残余回声，如何保住人声？](NeuralAEC07/README.md)
 
 给 NKF 接上神经残余抑制器，80 段远端平均多压了 19.30 dB，近端却损失了 2.87 dB。打开语音保护听听变化，再回到真实录音，追踪那 288 个越界样点。
