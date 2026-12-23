@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 01 · 换成真人语音，网络还会把人声压掉吗？](NeuralAEC01/README.md)
+
+固定 7058 个参数，改变训练数据。常规双讲 SNR 从 3.70 提升到 7.32 dB，旧弱信号样例却跌到 0.30 dB。把旧样本混回去，能救回来多少？
+
+[![双讲 SNR 随信回比的变化，底部为常规组均值](NeuralAEC01/cover.svg)](NeuralAEC01/README.md)
+
+[下载交互实验室](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC01/index.html) · [数据合成](NeuralAEC01/mix.py) · [重训](NeuralAEC01/train.py) · [实验结果](NeuralAEC01/summary.csv)
+
 ## [AEC 手记 07 · 双讲和路径变化，可以同时发生](AEC07/README.md)
 
 第一次给 MDF 加上神经网络。用 7058 个参数预测两个状态和 16 个频带的增益，再看看模型为什么会压掉近端语音。
