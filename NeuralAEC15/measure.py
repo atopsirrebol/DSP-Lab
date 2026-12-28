@@ -21,16 +21,36 @@ def read(p):
         and len(x) == 50 * F
         and abs(a).max() < 0.9999
     )
-    start = np.array([locate(v, 0)[0] for v in a[:, 2:].T])
-    end = np.array([locate(v, 1)[0] for v in a[:, 2:].T])
-    ratio = np.median(end - start) / (47 * F)
-    assert abs(ratio - 1) < 0.0015 and max(np.ptp(start), np.ptp(end)) <= 7
+
+    # Two independently verified pilot pairs suffice for a common clock.
+    # Never move channels individually. Retain missing markers as nulls.
+    def pilots(rev):
+        found = []
+        for v in a[:, 2:].T:
+            try:
+                found.append(int(locate(v, rev)[0]))
+            except ValueError:
+                found.append(None)
+        return found
+
+    start, end = pilots(0), pilots(1)
+    good = [j for j in range(4) if start[j] is not None and end[j] is not None]
+    if len(good) < 2 or 0 not in good:
+        raise ValueError("require two paired markers including CH2")
+    spans = [end[j] - start[j] for j in good]
+    ratio = float(np.median(spans) / (47 * F))
+    if (
+        abs(ratio - 1) > 0.0015
+        or np.ptp(spans) > 7
+        or any(np.ptp([v[j] for j in good]) > 7 for v in (start, end))
+    ):
+        raise ValueError("pilot geometry inconsistent")
     delay = int(start[0] - F)
     meta.update(
         delay=delay,
         ppm=float((ratio - 1) * 1e6),
-        starts=start.tolist(),
-        ends=end.tolist(),
+        starts=start,
+        ends=end,
     )
     idx = start[0] + (np.arange(len(x)) - F - 128) * ratio
     y = np.array([np.interp(idx, np.arange(len(x)), v, left=0, right=0) for v in a.T]).T

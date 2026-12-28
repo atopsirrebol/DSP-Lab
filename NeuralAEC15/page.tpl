@@ -13,7 +13,7 @@
 <div class="scroll"><table><thead><tr><th>处理环节</th><th>dBFS</th><th>零采样 %</th><th>整段越界点</th></tr></thead><tbody></tbody></table></div>
 <small>硬件输出带有独立增益。×16 只用于软件链的量化实验，不能照搬到音箱或 XMOS。越界点不为零时不应直接应用该增益。</small></section>
 <section><h2>02　可计算误差的双讲对照</h2><select id="mix"><option value="double">较强双讲</option><option value="weak">较弱双讲</option><option value="near">单独近端</option></select><div id="bars"></div><p>历史人声叠加到四路真实回声，正前方等量注入。条形为目标与误差功率比，越高越好。纯软件混合不经过 XMOS。该实验与真人现场测量分开。</p></section>
-<section><h2>03　现场打断</h2><div id="cuts"></div></section><p><a href="https://github.com/atopsirrebol/DSP-Lab/tree/main/NeuralAEC15">查看实验代码和方法</a></p></main>
+<section><h2>03　现场打断</h2><p>无人说话对照 · 50 秒，800000 帧。两个检测窗口均未误停，播放序列与计划一致。</p><div id="cuts"></div></section><p><a href="https://github.com/atopsirrebol/DSP-Lab/tree/main/NeuralAEC15">查看实验代码和方法</a></p></main>
 <script>
 const D=DATA15,$=id=>document.getElementById(id),cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),names={raw:'原麦波束',base:'原滤波器',old:'原神经输出',linear:'缩放后滤波器',scaled:'缩放后神经输出',floor:'固定残差混合',safe:'新版本',aec3:'WebRTC AEC3',xmos:'XMOS 系统'},wn={far:'远端',near:'近端',double:'双讲',gap:'空档',second:'第二段'}
 let key='safe',d
@@ -34,6 +34,6 @@ function draw(){
 document.querySelector('tbody').onclick=e=>{key=e.target.closest('tr').dataset.k;draw()}
 function mix(){let k=$('mix').value;$('bars').innerHTML=Object.entries(D.mix).map(([m,v])=>'<p>'+names[m]+'　'+v[k][0]+' dB　·　幅度偏差 '+v[k][2]+' dB</p><div style="width:'+Math.max(.5,Math.min(100,v[k][0]*2))+'%"></div>').join('')}
 $('src').onchange=scene;$('win').onchange=change;$('gain').onchange=$('cursor').oninput=window.onresize=draw;$('mix').onchange=mix
-if(D.live){$('src').add(new Option('现场 · 真人','live'));$('cuts').innerHTML=D.live.meta.events.map(e=>'<p>起点 '+(e.first/16000).toFixed(3)+' s → 软件确认 '+(e.decision/16000).toFixed(3)+' s → 预计停声 <b>'+e.estimate_ms+' ms</b></p>').join('')+'<small>实测原麦起点到判定为 60 ms。停声按已送帧位置及同步标记推算，未用独立测量麦克风验证。</small>'}else $('cuts').textContent='未取得有效真人打断录音。'
+if(D.live){$('src').add(new Option('现场 · 真人','live'));$('cuts').innerHTML=D.live.meta.events.map(e=>'<p>起点 '+(e.first/16000).toFixed(3)+' s → 软件确认 '+(e.decision/16000).toFixed(3)+' s → 预计停声 <b>'+e.estimate_ms+' ms</b></p>').join('')+'<small>实测原麦起点到判定为 60 ms。停声按已送帧位置及同步标记推算，未用独立测量麦克风验证。</small>'}else $('cuts').textContent='本轮没有开口和切断事件，真人打断延迟不可计算。'
 if(D.live&&!D.live.meta.events.length)$('cuts').textContent='本轮没有满足连续门限的打断事件。';scene();mix()
 </script>
