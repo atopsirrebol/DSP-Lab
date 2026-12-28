@@ -1,5 +1,15 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [AEC 学习路线 · 六大模块，22 个知识点](AEC-GUIDE.md)
+
+从卷积、维纳解到双讲实测，每节附练习，标出仿真、实录与待验证内容。
+
+## [Neural AEC 手记 17 · 双讲时，消失的是谁？](NeuralAEC17/README.md)
+
+用 Fixed-02 真人双讲检查模板相关，重组两路实录拆解误差，再对照 NKF 输出时机和 AEC3 增益开关。
+
+[下载离线交互页](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC17/index.html) · [消融代码](NeuralAEC17/replay.py) · [指标推导](NeuralAEC17/metrics.py)
+
 ## [Neural AEC 手记 16 · 留下谁的声音？](NeuralAEC16/README.md)
 
 Fixed-02 线性四麦实录，比较官方 NKF-AEC、WebRTC AEC3 与 XMOS。切换三档音量，观察板载增益，再用可控双讲拆分人声和回声。
