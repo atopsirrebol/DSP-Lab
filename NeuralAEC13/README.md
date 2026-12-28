@@ -116,3 +116,18 @@ python -B embed.py /tmp/array-speech
 ~~~
 
 网页为离线单文件，轨迹每 80 ms 取一点。实时代码保留最近 6.4 秒，只向浏览器发送数值。公开语音来自 [Mini LibriSpeech](https://www.openslr.org/31/)，原始 [LibriSpeech](https://www.openslr.org/12/) 作者 Vassil Panayotov 等，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，经拼接、空间仿真、非线性处理和统计。私人录音只发布汇总指标。
+### 固定云台，使用香橙派原生 ALSA
+
+电机无需接线。板上只需 Python 3 和 libasound.so.2，运行用户需有声卡读写权限。先用 cat /proc/asound/cards 确认 L16K6Ch。检查模式只打开指定 PCM 协商格式，不读写音频。请在空目录执行，保留原有录音。
+
+1. 在有 NumPy 和 soundfile 的电脑上进入 NeuralAEC13，运行以下命令生成固定的低电平单声道参考。将 play.wav 和 flex.py 一起复制到板上新的私有目录。
+
+~~~sh
+python -B -c "from session13 import *; x=scene()[0]; sf.write('play.wav',.08*x/abs(x).max(),F,subtype='PCM_16')"
+~~~
+
+2. 在板上运行 python3 flex.py --check。确认音箱音量低、现场同意录音，再运行 python3 flex.py --confirm-play-record。全程 34 秒，含前后各 1 秒静音。以启动时刻计，0–14 秒安静，14–18 秒说话，19–30 秒继续说话，之后安静。左右输出复制同一份参考。
+
+3. 把 six.wav 和对应的 play.wav 放在电脑的同一目录。运行 python -B inspect13.py 路径/six.wav 检查各路同步峰、分段电平和漂移。floor 取脚本前 0.8 到前 0.2 秒。缺少同步峰时不计算对应项，板载处理可能压掉同步峰。通道身份仍需独立确认。按上面的 evaluate.py 命令评测。
+
+4. 中途掉线时只保留 six.partial.wav 供诊断，不可改名参与评测。检查 USB 接头、线缆及供电，观察内核日志中是否重复出现 USB disconnect。再次测试请换新目录。
