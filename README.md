@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 14 · 声音回来了，助手会停下吗？](NeuralAEC14/README.md)
+
+在 Orange Pi 5 Plus 上完成两轮六通道录放，回放真实输出验证 OpenVoiceStream 的打断门限。为什么三条链都没触发，仍要检查 PCM16 里究竟还剩多少声音？
+
+[![两次硬件录音的电平轨迹](NeuralAEC14/cover.svg)](NeuralAEC14/README.md)
+
+[交互页下载](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC14/index.html) · [双工适配器](NeuralAEC14/duplex.py) · [离线中文对话](NeuralAEC14/local14.py) · [实录评测](NeuralAEC14/bench.py)
+
 ## [Neural AEC 手记 13 · 四支麦克风会跟着音箱转头吗？](NeuralAEC13/README.md)
 
 在 −60° 放一只模拟音箱，让说话人在第 23 秒换位置。四麦联合消回声、六对麦克风测向、延时求和和神经残余抑制逐级打开，看看哪一步让方向跟上了人，又是哪一步损失了双讲语音。

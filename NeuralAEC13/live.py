@@ -27,7 +27,7 @@ if args.capture:
     sd.check_output_settings(device=args.devices[1],channels=2,samplerate=F,dtype='float32')
     args.capture.mkdir(parents=True)
     x=scene()[0]
-    x=.08*x/abs(x).max()
+    x=(63/32768)*x/abs(x).max()
     sf.write(args.capture/'play.wav',x,F,subtype='FLOAT')
     x=np.pad(x,F).astype('f')
     six=np.zeros((len(x),6),'f')

@@ -23,7 +23,7 @@ with wave.open('play.wav') as f:
     data=f.readframes(512000)
 import array
 a=array.array('h',data)
-if len(a)!=512000 or max(map(abs,a))>2622:
+if len(a)!=512000 or max(map(abs,a))>63:
     sys.exit('truncated or excessive playback level')
 if pathlib.Path('six.wav').exists():
     sys.exit('use a fresh directory')
