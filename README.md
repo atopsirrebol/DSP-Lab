@@ -1,5 +1,11 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 16 · 留下谁的声音？](NeuralAEC16/README.md)
+
+Fixed-02 线性四麦实录，比较官方 NKF-AEC、WebRTC AEC3 与 XMOS。切换三档音量，观察板载增益，再用可控双讲拆分人声和回声。
+
+[下载离线交互页](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC16/index.html) · [倒计时采集](NeuralAEC16/server16.py) · [评测](NeuralAEC16/bench.py)
+
 ## [Neural AEC 手记 15 · 被舍入的声音](NeuralAEC15/README.md)
 
 为什么浮点输出里还有声音，保存成 PCM16 却整段为零？用 XVF3800 线性四麦实录逐级排查，再用已知人声做双讲消融，并在 RK3588 上重放 6000 帧。
