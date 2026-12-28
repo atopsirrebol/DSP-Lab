@@ -1,5 +1,13 @@
 # DSP Lab  ·  从回声到空间听觉
 
+## [Neural AEC 手记 15 · 被舍入的声音](NeuralAEC15/README.md)
+
+为什么浮点输出里还有声音，保存成 PCM16 却整段为零？用 XVF3800 线性四麦实录逐级排查，再用已知人声做双讲消融，并在 RK3588 上重放 6000 帧。
+
+[![量化与弱双讲对比](NeuralAEC15/cover.svg)](NeuralAEC15/README.md)
+
+[离线交互页](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/NeuralAEC15/index.html) · [保护算法](NeuralAEC15/safe15.py) · [现场测试](NeuralAEC15/capture.py)
+
 ## [Neural AEC 手记 14 · 声音回来了，助手会停下吗？](NeuralAEC14/README.md)
 
 在 Orange Pi 5 Plus 上完成两轮六通道录放，回放真实输出验证 OpenVoiceStream 的打断门限。为什么三条链都没触发，仍要检查 PCM16 里究竟还剩多少声音？
