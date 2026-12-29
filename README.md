@@ -1,10 +1,10 @@
 # DSP Lab  ·  从回声到空间听觉
 
-## [我的硬件平台 · 从现有设备探索新项目](AcousticGaze/README.md)
+## [Acoustic Gaze 智能声视双轴交互平台](https://github.com/atopsirrebol/Acoustic-Gaze)
 
 RK3588、线性四麦、单目摄像头、双轴云台和有源音箱。点击部件看接口与实测状态，选择新用途生成提问。
 
-[下载交互介绍页](https://github.com/atopsirrebol/DSP-Lab/raw/refs/heads/main/AcousticGaze/index.html) · [复制给大模型的硬件档案](AcousticGaze/hardware-profile.md)
+[下载交互介绍页](https://github.com/atopsirrebol/Acoustic-Gaze/raw/refs/heads/main/index.html) · [复制给大模型的硬件档案](https://github.com/atopsirrebol/Acoustic-Gaze/blob/main/hardware-profile.md)
 
 ## [AEC 学习路线 · 六大模块，22 个知识点](AEC-GUIDE.md)
 
